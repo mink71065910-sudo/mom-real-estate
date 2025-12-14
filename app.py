@@ -46,6 +46,7 @@ def add_text_to_image(image, text, font_path, font_size, text_color, stroke_widt
     text_width = text_bbox[2] - text_bbox[0]
     text_height = text_bbox[3] - text_bbox[1]
 
+    # 위치 계산 (여기가 수정되었습니다!)
     if position == "정중앙":
         x, y = (width - text_width) / 2, (height - text_height) / 2
     elif position == "우측 하단":
@@ -53,7 +54,7 @@ def add_text_to_image(image, text, font_path, font_size, text_color, stroke_widt
     elif position == "좌측 상단":
         x, y = 50, 50
     elif position == "우측 상단":
-        x = width - text_width - 50, y = 50
+        x, y = width - text_width - 50, 50
     elif position == "좌측 하단":
         x, y = 50, height - text_height - 50
 
